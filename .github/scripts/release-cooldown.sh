@@ -43,8 +43,10 @@ for app in $(jq -r 'keys[]' "$config"); do
     continue
   fi
 
-  jq --arg v "$version" --arg u "$url" --arg h "$hash" \
-    '.version = $v | .architecture["64bit"].url = $u | .architecture["64bit"].hash = $h' \
+  # extract_dir may embed the version (zips with a versioned top folder).
+  jq --arg v "$version" --arg c "$current" --arg u "$url" --arg h "$hash" \
+    '.version = $v | .architecture["64bit"].url = $u | .architecture["64bit"].hash = $h
+     | if .extract_dir then .extract_dir |= (split($c) | join($v)) else . end' \
     "$manifest" > "$manifest.tmp"
   mv "$manifest.tmp" "$manifest"
   echo "$app: $current -> $version"

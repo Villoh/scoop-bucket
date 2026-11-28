@@ -4,5 +4,11 @@
     "min_age_days": 3,
     "tag_prefix": "v",
     "asset": "YDL.GUI_{version}_x64_en-US.msi"
+  },
+  "sheprd": {
+    "repo": "sheprd-labs/sheprd",
+    "min_age_days": 3,
+    "tag_prefix": "v",
+    "asset": "Sheprd-{version}-x86_64-pc-windows-msvc.zip"
   }
 }

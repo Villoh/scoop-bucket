@@ -1,0 +1,35 @@
+{
+  "version": "0.1.18",
+  "description": "Herdr desktop app (Herdr 2 UI) for terminals and coding agents that keep running.",
+  "homepage": "https://herdr.dev",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://releases.herdr.dev/app/0.1.18/herdr-app-windows-x86_64.tar.gz",
+      "hash": "e6e78e1bec1f47bd0d94dbc872a5670f4ac9c8f6740210b62365ab8b28f897c1"
+    }
+  },
+  "extract_dir": "herdr-app",
+  "bin": "herdr-app.exe",
+  "shortcuts": [
+    [
+      "herdr-app.exe",
+      "Herdr"
+    ]
+  ],
+  "checkver": {
+    "url": "https://releases.herdr.dev/app/latest.json",
+    "jsonpath": "$.version"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://releases.herdr.dev/app/$version/herdr-app-windows-x86_64.tar.gz",
+        "hash": {
+          "url": "https://releases.herdr.dev/app/latest.json",
+          "jsonpath": "$.targets.windows-x86_64.sha256"
+        }
+      }
+    }
+  }
+}

@@ -30,7 +30,7 @@ jobs:
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          msg=$(git diff -U0 -- bucket | grep -E '^\+\s+"version"' | head -1 | sed -E 's/.*"version": "([^"]+)".*/\1/')
+          msg=$(git diff -U0 -- bucket | grep -E '^\+\s+"version"' | sed -E 's/.*"version": "([^"]+)".*/\1/' | paste -sd, -)
           git add bucket
-          git commit -m "chore: update yt-dlp-gui to $msg"
+          git commit -m "chore: update third-party manifests to $msg"
           git push
