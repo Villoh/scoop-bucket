@@ -1,0 +1,8 @@
+{
+  "yt-dlp-gui": {
+    "repo": "imsyy/yt-dlp-gui",
+    "min_age_days": 3,
+    "tag_prefix": "v",
+    "asset": "YDL.GUI_{version}_x64_en-US.msi"
+  }
+}

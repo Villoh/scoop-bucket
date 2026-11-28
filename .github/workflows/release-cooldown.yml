@@ -1,0 +1,36 @@
+name: Release cooldown
+
+# Third-party apps: the manifest follows upstream only after a release is min_age_days old
+# (see .github/cooldown.json). Apps with their own release pipeline use update-manifest.yml.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  bump:
+    name: Bump aged releases
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Bump manifests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/release-cooldown.sh
+
+      - name: Commit and push
+        run: |
+          if git diff --quiet -- bucket; then
+            echo "Nothing to update"
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          msg=$(git diff -U0 -- bucket | grep -E '^\+\s+"version"' | head -1 | sed -E 's/.*"version": "([^"]+)".*/\1/')
+          git add bucket
+          git commit -m "chore: update yt-dlp-gui to $msg"
+          git push
